@@ -1,0 +1,78 @@
+{
+  "name": "bb-acp-profiles",
+  "version": "0.1.0",
+  "description": "BB-flavored ACP agent profiles — run lean, stripped local ACP workers (omp, opencode, agy, devin, pi, claude, codex) with official flags and multi-instance isolation.",
+  "license": "MIT",
+  "homepage": "https://github.com/moinulmoin/bb-acp-profiles#readme",
+  "bugs": {
+    "url": "https://github.com/moinulmoin/bb-acp-profiles/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moinulmoin/bb-acp-profiles.git"
+  },
+  "type": "module",
+  "keywords": [
+    "bb-plugin",
+    "acp",
+    "providers",
+    "workers",
+    "profiles",
+    "multi-instance"
+  ],
+  "files": [
+    "dist",
+    "server.ts",
+    "host.ts",
+    "app.tsx",
+    "app.css",
+    "assets",
+    "screenshots",
+    "src",
+    "README.md",
+    "PLUGIN_OVERVIEW.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "ACP Profiles",
+    "description": "Configure lean, BB-flavored ACP agent profiles (Clean Worker, Pilot, Multi-Instance) using official CLI flags and env overlays — zero forked binaries.",
+    "branding": {
+      "icon": "./assets/icon.svg"
+    },
+    "server": "./server.ts",
+    "host": "./host.ts",
+    "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "agents-and-providers",
+    "secondaryCategories": [
+      "tasks-and-workflows"
+    ],
+    "screenshots": [
+      "./screenshots/acp-profiles-panel.png",
+      "./screenshots/acp-profile-modal.png"
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bb plugin build",
+    "check:publish": "bb plugin publish --check --offline"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8",
+    "typescript": "^5.7.0"
+  }
+}
