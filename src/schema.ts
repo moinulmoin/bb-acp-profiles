@@ -198,11 +198,22 @@ export const profileUpdateInputSchema = profileInputSchema
   .partial()
   .extend({
     id: acpProfileSchema.shape.id,
+    guardrails: guardrailsConfigSchema
+      .partial()
+      .extend({
+        /** `null` removes the cap; omitting it keeps the saved one. */
+        maxCostUsd: z.number().positive().nullable().optional(),
+      })
+      .optional(),
   });
 export type ProfileUpdateInput = z.infer<typeof profileUpdateInputSchema>;
 
+/** Marks reads that list profiles; the server invalidates it on every profile write. */
+export const PROFILES_TAG = "profiles";
+
 export const acpProfilesRpcContract = defineRpcContract({
   getState: {
+    tags: () => [PROFILES_TAG],
     input: z.object({}),
     output: z.object({
       pilotPluginDetected: z.boolean(),

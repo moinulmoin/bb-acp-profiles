@@ -2,6 +2,24 @@
 
 All notable changes to `bb-acp-profiles` are documented in this file.
 
+## [0.2.0] - 2026-12-28
+
+### Added
+- **ACP Profiles sidebar (`experimental_sidebar`):** opening ACP Profiles replaces the thread list with your profiles, their status, and the detected host CLIs. Each profile has its own URL, so back and forward work.
+- **Settings entry (`Plugins → ACP Profiles`) & Command Palette:** moved ACP Profiles off the main navigation rail (`experimental_hideFromNavigation: true`) and added a native `settingsSection` summary + `Open ACP Profiles` / `New ACP Profile` commands.
+- **Environment variables and allowed MCP servers** can be edited directly in the app.
+- **Duplicate** a profile from its editor header.
+
+### Changed
+- Profiles are edited on a full-width page instead of in a dialog. Changes apply on Save (`Cmd+S`), the launch command updates as you type, and unsaved drafts survive switching profiles.
+- Creating a profile starts from a 2-column grid of host CLIs showing install readiness, with name and ID prefilled.
+- Profiles created or changed with `bb acp-profile` refresh in the app immediately.
+- Extra arguments can be quoted to include spaces.
+
+### Fixed
+- Clearing a command, account directory, limit, tool list or extra argument now removes it when you save.
+- Stripped `undefined` properties from profile RPC responses so creating and updating profiles passes bb's strict JSON RPC validator without errors.
+
 ## [0.1.1] - 2026-12-28
 
 ### Fixed

@@ -6,7 +6,7 @@ import {
   experimental_acpProviderBridge,
   experimental_probeAcpAgent,
 } from "@get-bb/plugin-sdk/provider-bridge/acp";
-import { AGENT_CATALOG } from "./src/adapters.js";
+import { AGENT_CATALOG } from "./src/catalog.js";
 import {
   hostContract,
   type AgentKind,

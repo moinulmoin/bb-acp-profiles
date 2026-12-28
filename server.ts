@@ -5,17 +5,15 @@ import {
   type BbPluginApi,
   type PluginProviderDeclaration,
 } from "@get-bb/plugin-sdk";
-import {
-  AGENT_CATALOG,
-  compileProfileToAcpSpec,
-  presetStripDefaults,
-} from "./src/adapters.js";
+import { compileProfileToAcpSpec } from "./src/adapters.js";
+import { AGENT_CATALOG, presetStripDefaults } from "./src/catalog.js";
 import {
   acpProfileSchema,
   acpProfilesRpcContract,
   agentKindSchema,
   hostContract,
   presetKindSchema,
+  PROFILES_TAG,
   type AcpProfile,
   type AgentKind,
   type PresetKind,
@@ -50,6 +48,19 @@ export default async function plugin(bb: BbPluginApi) {
 
   async function writeProfiles(profiles: AcpProfile[]): Promise<void> {
     await bb.storage.kv.set(PROFILES_KV_KEY, profiles);
+  }
+
+  /** Save a created or changed profile, re-register its provider, and refresh open views. */
+  async function commitProfile(profiles: AcpProfile[], changed: AcpProfile): Promise<void> {
+    await writeProfiles(profiles);
+    syncProfileRegistration(changed);
+    bb.rpc.experimental_invalidate([PROFILES_TAG]);
+  }
+
+  async function commitDeletion(remaining: AcpProfile[], id: string): Promise<void> {
+    unregisterProfile(id);
+    await writeProfiles(remaining);
+    bb.rpc.experimental_invalidate([PROFILES_TAG]);
   }
 
   async function resolvePrimaryHostId(): Promise<string | null> {
@@ -148,12 +159,15 @@ export default async function plugin(bb: BbPluginApi) {
 
   function enrichProfile(profile: AcpProfile): ProfileWithPreview {
     const compiled = compileProfileToAcpSpec(profile, { homeDir: cachedHomeDir });
-    return {
-      ...profile,
-      registered: registrations.has(profile.id),
-      registrationError: registrationErrors.get(profile.id) ?? null,
-      preview: compiled.preview,
-    };
+    // Strip explicit undefined keys from parsed Zod objects before crossing BB's strict JSON RPC boundary.
+    return JSON.parse(
+      JSON.stringify({
+        ...profile,
+        registered: registrations.has(profile.id),
+        registrationError: registrationErrors.get(profile.id) ?? null,
+        preview: compiled.preview,
+      }),
+    ) as ProfileWithPreview;
   }
 
   function buildNewProfile(input: ProfileInput): AcpProfile {
@@ -232,8 +246,7 @@ export default async function plugin(bb: BbPluginApi) {
       }
       const next = buildNewProfile(input);
       profiles.push(next);
-      await writeProfiles(profiles);
-      syncProfileRegistration(next);
+      await commitProfile(profiles, next);
       return enrichProfile(next);
     },
 
@@ -276,7 +289,7 @@ export default async function plugin(bb: BbPluginApi) {
                 input.guardrails.processPerSession ?? prev.guardrails.processPerSession,
               maxCostUsd:
                 input.guardrails.maxCostUsd !== undefined
-                  ? input.guardrails.maxCostUsd
+                  ? (input.guardrails.maxCostUsd ?? undefined)
                   : prev.guardrails.maxCostUsd,
               maxTime:
                 input.guardrails.maxTime !== undefined
@@ -304,8 +317,7 @@ export default async function plugin(bb: BbPluginApi) {
       });
 
       profiles[idx] = merged;
-      await writeProfiles(profiles);
-      syncProfileRegistration(merged);
+      await commitProfile(profiles, merged);
       return enrichProfile(merged);
     },
 
@@ -321,8 +333,7 @@ export default async function plugin(bb: BbPluginApi) {
         updatedAt: Date.now(),
       };
       profiles[idx] = updated;
-      await writeProfiles(profiles);
-      syncProfileRegistration(updated);
+      await commitProfile(profiles, updated);
       return enrichProfile(updated);
     },
 
@@ -332,8 +343,7 @@ export default async function plugin(bb: BbPluginApi) {
       if (next.length === profiles.length) {
         throw new Error(`Profile "${id}" not found.`);
       }
-      unregisterProfile(id);
-      await writeProfiles(next);
+      await commitDeletion(next, id);
       return { id, deleted: true };
     },
 
@@ -555,8 +565,7 @@ export default async function plugin(bb: BbPluginApi) {
             });
 
             profiles.push(created);
-            await writeProfiles(profiles);
-            syncProfileRegistration(created);
+            await commitProfile(profiles, created);
             const enriched = enrichProfile(created);
 
             if (options.json) {
@@ -582,8 +591,7 @@ export default async function plugin(bb: BbPluginApi) {
             const idx = profiles.findIndex((p) => p.id === id);
             if (idx === -1) throw new PluginCliError(`Profile "${id}" not found.`);
             profiles[idx] = { ...profiles[idx]!, enabled: true, updatedAt: Date.now() };
-            await writeProfiles(profiles);
-            syncProfileRegistration(profiles[idx]!);
+            await commitProfile(profiles, profiles[idx]!);
             return { exitCode: 0, stdout: `Enabled "${id}".\n` };
           },
         }),
@@ -597,8 +605,7 @@ export default async function plugin(bb: BbPluginApi) {
             const idx = profiles.findIndex((p) => p.id === id);
             if (idx === -1) throw new PluginCliError(`Profile "${id}" not found.`);
             profiles[idx] = { ...profiles[idx]!, enabled: false, updatedAt: Date.now() };
-            await writeProfiles(profiles);
-            syncProfileRegistration(profiles[idx]!);
+            await commitProfile(profiles, profiles[idx]!);
             return { exitCode: 0, stdout: `Disabled "${id}".\n` };
           },
         }),
@@ -613,8 +620,7 @@ export default async function plugin(bb: BbPluginApi) {
             if (next.length === profiles.length) {
               throw new PluginCliError(`Profile "${id}" not found.`);
             }
-            unregisterProfile(id);
-            await writeProfiles(next);
+            await commitDeletion(next, id);
             return { exitCode: 0, stdout: `Deleted "${id}".\n` };
           },
         }),

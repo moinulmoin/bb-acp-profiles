@@ -1,6 +1,6 @@
 {
   "name": "bb-acp-profiles",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "BB-flavored ACP agent profiles — run lean, stripped local ACP workers (omp, opencode, agy, devin, pi, claude, codex) with official flags and multi-instance isolation.",
   "license": "MIT",
   "homepage": "https://github.com/moinulmoin/bb-acp-profiles#readme",
@@ -25,7 +25,6 @@
     "server.ts",
     "host.ts",
     "app.tsx",
-    "app.css",
     "assets",
     "screenshots",
     "src",
