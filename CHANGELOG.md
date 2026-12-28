@@ -2,6 +2,11 @@
 
 All notable changes to `bb-acp-profiles` are documented in this file.
 
+## [0.1.1] - 2026-12-28
+
+### Fixed
+- **Git/Marketplace installs:** moved `@get-bb/plugin-sdk` from `devDependencies` to `dependencies` because `host.ts` imports `@get-bb/plugin-sdk/provider-bridge/acp` (bundled from the plugin's own install, and Git installs omit `devDependencies`).
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

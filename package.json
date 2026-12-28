@@ -1,6 +1,6 @@
 {
   "name": "bb-acp-profiles",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "BB-flavored ACP agent profiles — run lean, stripped local ACP workers (omp, opencode, agy, devin, pi, claude, codex) with official flags and multi-instance isolation.",
   "license": "MIT",
   "homepage": "https://github.com/moinulmoin/bb-acp-profiles#readme",
@@ -63,10 +63,10 @@
     "check:publish": "bb plugin publish --check --offline"
   },
   "dependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
     "zod": "^4.6.5"
   },
   "devDependencies": {
-    "@get-bb/plugin-sdk": "0.6.255",
     "@types/node": "^22.20.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
