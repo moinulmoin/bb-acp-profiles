@@ -2,6 +2,12 @@
 
 All notable changes to `bb-acp-profiles` are documented in this file.
 
+## [0.3.0] - 2026-12-29
+
+### Added
+- **Theme-aware brand icons for every ACP agent:** bundled crisp monochrome SVG marks (`omp`, `opencode`, `agy`, `devin`, `pi`, `claude`, `codex`, `custom`) so every ACP profile provider (such as `omp-worker`) displays its real agent logo across BB's provider picker, composer, thread headers, and sidebar, as well as inside the ACP Profiles UI.
+- **OMP icon for `acp-omp`:** registered OMP's monochrome mark via `experimental_providerIcon` for `acp-omp` when `provider-acp` falls back to a generic glyph.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

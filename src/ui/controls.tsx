@@ -1,7 +1,7 @@
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { experimental_Icon as Icon } from "@get-bb/plugin-sdk/app";
-import { AGENT_CATALOG } from "../catalog.js";
 import type { AgentKind } from "../schema.js";
+import { AGENT_ICONS } from "./agent-icons.js";
 import type { StatusTone } from "./state.js";
 
 export function cx(...parts: Array<string | false | null | undefined>): string {
@@ -98,15 +98,16 @@ export function StatusPill({ tone, label }: { tone: StatusTone; label: string })
 }
 
 export function AgentMark({ agent, className }: { agent: AgentKind; className?: string }) {
+  const IconMark = AGENT_ICONS[agent];
   return (
     <span
       aria-hidden
       className={cx(
-        "flex size-6 shrink-0 items-center justify-center rounded-md bg-muted text-2xs font-semibold text-muted-foreground",
+        "flex size-6 shrink-0 items-center justify-center rounded-md bg-muted text-foreground",
         className,
       )}
     >
-      {AGENT_CATALOG[agent].monogram}
+      <IconMark className="size-3.5" />
     </span>
   );
 }

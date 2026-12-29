@@ -3,8 +3,6 @@ import type { AcpDialectId, AgentKind, PresetKind, StripConfig } from "./schema.
 export interface AgentDescriptor {
   agent: AgentKind;
   shortLabel: string;
-  /** Two-letter mark shown beside profiles that use this agent. */
-  monogram: string;
   label: string;
   defaultCommand: string;
   /** Alternative command checked during host detection (e.g. global binary vs npx adapter). */
@@ -39,7 +37,6 @@ export const AGENT_CATALOG: Record<AgentKind, AgentDescriptor> = {
   omp: {
     agent: "omp",
     shortLabel: "OMP",
-    monogram: "OM",
     label: "OMP (Oh My Pi)",
     defaultCommand: "omp",
     detectBinaries: ["omp"],
@@ -71,7 +68,6 @@ export const AGENT_CATALOG: Record<AgentKind, AgentDescriptor> = {
   opencode: {
     agent: "opencode",
     shortLabel: "OpenCode",
-    monogram: "OC",
     label: "OpenCode",
     defaultCommand: "opencode",
     detectBinaries: ["opencode"],
@@ -103,7 +99,6 @@ export const AGENT_CATALOG: Record<AgentKind, AgentDescriptor> = {
   agy: {
     agent: "agy",
     shortLabel: "Antigravity",
-    monogram: "AG",
     label: "Antigravity (agy)",
     defaultCommand: "agy",
     detectBinaries: ["agy"],
@@ -135,7 +130,6 @@ export const AGENT_CATALOG: Record<AgentKind, AgentDescriptor> = {
   devin: {
     agent: "devin",
     shortLabel: "Devin",
-    monogram: "DV",
     label: "Devin CLI",
     defaultCommand: "devin",
     detectBinaries: ["devin"],
@@ -167,7 +161,6 @@ export const AGENT_CATALOG: Record<AgentKind, AgentDescriptor> = {
   pi: {
     agent: "pi",
     shortLabel: "Pi",
-    monogram: "PI",
     label: "Pi (pi-acp)",
     defaultCommand: "npx",
     detectBinaries: ["pi-acp", "pi"],
@@ -199,7 +192,6 @@ export const AGENT_CATALOG: Record<AgentKind, AgentDescriptor> = {
   claude: {
     agent: "claude",
     shortLabel: "Claude",
-    monogram: "CL",
     label: "Claude Code (claude-acp)",
     defaultCommand: "npx",
     detectBinaries: ["claude-code-acp", "claude-agent-acp", "claude"],
@@ -231,7 +223,6 @@ export const AGENT_CATALOG: Record<AgentKind, AgentDescriptor> = {
   codex: {
     agent: "codex",
     shortLabel: "Codex",
-    monogram: "CX",
     label: "Codex (codex-acp)",
     defaultCommand: "npx",
     detectBinaries: ["codex-acp", "codex"],
@@ -263,7 +254,6 @@ export const AGENT_CATALOG: Record<AgentKind, AgentDescriptor> = {
   custom: {
     agent: "custom",
     shortLabel: "Custom",
-    monogram: "AC",
     label: "Custom ACP Binary",
     defaultCommand: "",
     detectBinaries: [],

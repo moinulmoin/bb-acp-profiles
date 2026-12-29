@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { definePluginApp, type PluginNavPanelProps } from "@get-bb/plugin-sdk/app";
+import { OmpIcon } from "./src/ui/agent-icons.js";
 import { Button, PageMessage, buttonClass } from "./src/ui/controls.js";
 import { CreateProfile } from "./src/ui/create-profile.js";
 import { ProfileEditor } from "./src/ui/profile-editor.js";
@@ -124,6 +125,13 @@ export default definePluginApp((app) => {
     run({ navigate }) {
       navigate.toPluginPanel(PANEL_PATH);
     },
+  });
+
+  // Supply OMP's mark for custom `acp-omp` (where provider-acp falls back to a generic Toolbox glyph).
+  app.slots.experimental_providerIcon({
+    providerKind: "agent",
+    providerId: "acp-omp",
+    icon: OmpIcon,
   });
 
   app.commands.register({

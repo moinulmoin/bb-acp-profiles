@@ -101,6 +101,7 @@ export default async function plugin(bb: BbPluginApi) {
       id: profile.id,
       displayName: profile.displayName,
       family: "acp-profiles",
+      icon: `./icons/${profile.agent}.svg`,
       experimental_bridgeOptions: {
         acpLaunchSpec: compiled.launchSpec,
         acpDialect: compiled.dialect,
